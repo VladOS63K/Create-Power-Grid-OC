@@ -49,16 +49,30 @@ neoForge {
 }
 
 dependencies {
+    // The mod artifacts below are only needed on the compile classpath; at
+    // runtime the real mods come from the mods folder.
+    //
+    // Transitive resolution is disabled deliberately. The published POMs pull
+    // in integration-only dependencies (e.g. OpenComputers' API POM requires
+    // dev.ryanhcode.sable-companion), none of which are needed to compile
+    // against the public API we consume.
+
     // Create: Power Grid (Modrinth maven hosts the release jar itself).
-    compileOnly "maven.modrinth:power-grid:${project.powergrid_version}"
+    compileOnly("maven.modrinth:power-grid:${project.powergrid_version}") {
+        transitive = false
+    }
 
     // OpenComputers: Rebooted ships a dedicated API jar that contains everything
     // under li.cil.oc.api (drivers, components, machine callbacks).
-    compileOnly "li.cil.oc:opencomputers:${project.opencomputers_version}:api"
+    compileOnly("li.cil.oc:opencomputers:${project.opencomputers_version}:api") {
+        transitive = false
+    }
 
     // PowerGrid's public API types extend Create's block entity behaviour
     // classes, so Create must be resolvable at compile time.
-    compileOnly "com.simibubi.create:create-1.21.1:${project.create_version}"
+    compileOnly("com.simibubi.create:create-1.21.1:${project.create_version}") {
+        transitive = false
+    }
 }
 
 // Expand mod metadata into the toml so the version lives in one place.
