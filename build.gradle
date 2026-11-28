@@ -1,0 +1,102 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+group = project.mod_group
+version = project.mod_version
+
+base {
+    archivesName = project.mod_id
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { name = 'Create Mod'; url = 'https://maven.createmod.net' }
+    maven { name = 'OpenComputers Rebooted'; url = 'https://maven.michiyo.me/releases/' }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+        }
+    }
+
+    mods {
+        powergridoc {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Create: Power Grid (Modrinth maven hosts the release jar itself).
+    compileOnly "maven.modrinth:power-grid:${project.powergrid_version}"
+
+    // OpenComputers: Rebooted ships a dedicated API jar that contains everything
+    // under li.cil.oc.api (drivers, components, machine callbacks).
+    compileOnly "li.cil.oc:opencomputers:${project.opencomputers_version}:api"
+
+    // PowerGrid's public API types extend Create's block entity behaviour
+    // classes, so Create must be resolvable at compile time.
+    compileOnly "com.simibubi.create:create-1.21.1:${project.create_version}"
+}
+
+// Expand mod metadata into the toml so the version lives in one place.
+tasks.named('processResources', ProcessResources).configure {
+    def expandProps = [
+        minecraft_version              : project.minecraft_version,
+        minecraft_version_range        : project.minecraft_version_range,
+        neoforge_version_range         : project.neoforge_version_range,
+        mod_id                         : project.mod_id,
+        mod_name                       : project.mod_name,
+        mod_version                    : project.mod_version,
+        mod_authors                    : project.mod_authors,
+        mod_license                    : project.mod_license,
+        create_version_range           : project.create_version_range,
+        powergrid_version_range        : project.powergrid_version_range,
+        opencomputers_version_range    : project.opencomputers_version_range,
+    ]
+
+    inputs.properties(expandProps)
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : project.mod_id,
+            'Specification-Vendor'    : project.mod_authors,
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : project.mod_name,
+            'Implementation-Version'  : project.mod_version,
+            'Implementation-Vendor'   : project.mod_authors,
+        ])
+    }
+}

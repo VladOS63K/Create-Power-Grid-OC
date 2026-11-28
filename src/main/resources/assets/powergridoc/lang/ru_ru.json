@@ -1,0 +1,15 @@
+{
+  "itemGroup.powergridoc": "Create Power Grid (интеграция с OC)",
+
+  "item.powergridoc.voltage_card": "Карта напряжения",
+  "item.powergridoc.creative_voltage_source_card": "Креативная карта источника напряжения",
+
+  "tooltip.powergridoc.voltage_card.usage": "Измеряет напряжение на подключённом разъёме устройства Power Grid",
+  "tooltip.powergridoc.voltage_card.component": "Компонент: powergrid_voltage",
+
+  "tooltip.powergridoc.creative_voltage_source_card.usage": "Подаёт заданное компьютером напряжение через подключённый разъём устройства",
+  "tooltip.powergridoc.creative_voltage_source_card.creative": "Только для креативных компьютеров",
+  "tooltip.powergridoc.creative_voltage_source_card.component": "Компонент: powergrid_creative_voltage",
+
+  "powergridoc.tooltip.creative_only": "Устанавливается только в креативный корпус компьютера"
+}

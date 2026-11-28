@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WIW",
+    " G "
+  ],
+  "key": {
+    "W": {
+      "item": "powergrid:insulated_copper_wire"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "powergridoc:voltage_card",
+    "count": 1
+  }
+}

@@ -19,3 +19,23 @@ gradle-app.setting
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+bin/
+
+# NeoForge / Minecraft run directories
+run/
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

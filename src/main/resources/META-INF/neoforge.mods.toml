@@ -1,0 +1,56 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/VladOS63K/Create-Power-Grid-OC/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''
+Adds OpenComputers: Rebooted integration for Create: Power Grid.
+
+A Voltage Card lets a computer measure the voltage present at a Power Grid
+Device Connector attached to it, and a Creative Voltage Source Card lets a
+creative computer drive a computer-controlled voltage onto the grid through
+that same connector.
+'''
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "create"
+type = "required"
+versionRange = "${create_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "powergrid"
+type = "required"
+versionRange = "${powergrid_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "opencomputers"
+type = "required"
+versionRange = "${opencomputers_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "powergridoc.mixins.json"

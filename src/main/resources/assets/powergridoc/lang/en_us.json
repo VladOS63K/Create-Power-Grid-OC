@@ -1,0 +1,15 @@
+{
+  "itemGroup.powergridoc": "Create Power Grid (OC integration)",
+
+  "item.powergridoc.voltage_card": "Voltage Card",
+  "item.powergridoc.creative_voltage_source_card": "Creative Voltage Source Card",
+
+  "tooltip.powergridoc.voltage_card.usage": "Measures the voltage at an attached Power Grid device connector",
+  "tooltip.powergridoc.voltage_card.component": "Component: powergrid_voltage",
+
+  "tooltip.powergridoc.creative_voltage_source_card.usage": "Applies a computer-controlled voltage through an attached device connector",
+  "tooltip.powergridoc.creative_voltage_source_card.creative": "Creative computers only",
+  "tooltip.powergridoc.creative_voltage_source_card.component": "Component: powergrid_creative_voltage",
+
+  "powergridoc.tooltip.creative_only": "Can only be installed in a creative computer case"
+}
