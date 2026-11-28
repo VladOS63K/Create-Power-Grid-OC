@@ -73,6 +73,13 @@ dependencies {
     compileOnly("com.simibubi.create:create-1.21.1:${project.create_version}") {
         transitive = false
     }
+
+    // Create's SmartBlockEntity implements net.createmod.ponder.api.VirtualBlockEntity,
+    // so the Ponder jar is required to complete that type hierarchy. Ponder also
+    // bundles the Catnip classes Create references.
+    compileOnly("net.createmod.ponder:ponder-neoforge:${project.ponder_version}") {
+        transitive = false
+    }
 }
 
 // Expand mod metadata into the toml so the version lives in one place.
