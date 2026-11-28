@@ -59,7 +59,7 @@ tier 5 / `Tier.Five`). Insertion into normal cases is blocked.
 - Minecraft 1.21.1 / NeoForge 21.1+
 - Create 6.0.9 – 6.0.x
 - Create: Power Grid 0.6.0+
-- OpenComputers: Rebooted 1.9.4-5+
+- OpenComputers: Rebooted 1.9.x (release or dev builds such as `1.9.4-dev.426`)
 
 ## Building
 
